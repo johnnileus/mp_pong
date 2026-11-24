@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/network_menu.tscn" id="1_iywne"]
 [ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/GameManager.cs" id="1_lbhrr"]
-[ext_resource type="Script" uid="uid://8ik3xj4oshct" path="res://scripts/managers/NetworkManager.cs" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkManager.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/paddle.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://scenes/ball.tscn" id="2_yqjtg"]
 

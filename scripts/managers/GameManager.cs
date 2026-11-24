@@ -14,22 +14,17 @@ public partial class GameManager : Node3D
     [Export] public Ball Ball;
     
     private const int Port = 7777;
-
-    public override void _Ready() {
-        Multiplayer.PeerConnected += OnPeerConnected;           // fires on the host
-        Multiplayer.ConnectedToServer += OnConnectedToServer;   // fires on the client
-    }
-
-    private void OnPeerConnected(long id) {
+    
+    private void OnPeerConnected(long id) { // when peer connects to server
         if (!Multiplayer.IsServer()) return;
-
+    
         Paddle2.SetMultiplayerAuthority((int)id);
         Paddle2.Active = true;
         GD.Print($"HOST: Paddle2 authority is now {Paddle2.GetMultiplayerAuthority()}, expected {id}");
         Ball.Start();
     }
-
-    private void OnConnectedToServer() {
+    
+    private void OnConnectedToServer() { // when this client connects to server
         Paddle2.SetMultiplayerAuthority(Multiplayer.GetUniqueId());
         Paddle2.Active = true;
         GD.Print($"CLIENT: Paddle2 authority is now {Paddle2.GetMultiplayerAuthority()}, expected {Multiplayer.GetUniqueId()}");
