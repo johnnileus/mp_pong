@@ -12,6 +12,7 @@ public partial class NetworkMenu : Control{
 	public override void _Ready(){
 		_hostButton.ButtonUp += OnHostButton;
 		_joinButton.ButtonUp += OnJoinButton;
+		_startButton.ButtonUp += OnStartButton;
 		NetworkManager.Instance.OnPeersChange += UpdatePlayerList;
 	}
 
@@ -29,10 +30,7 @@ public partial class NetworkMenu : Control{
 	}
 
 	public void OnStartButton(){
-		int plrCount = NetworkManager.Instance.Multiplayer.GetPeers().Length;
-		for (int i = 0; i < plrCount; i++) {
-			
-		}
+		GameManager.Instance.StartGame();
 	}
 
 	public void UpdatePlayerList(){

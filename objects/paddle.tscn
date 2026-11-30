@@ -8,6 +8,12 @@ size = Vector3(1.0019531, 0.33569336, 0.35058594)
 [sub_resource type="BoxMesh" id="BoxMesh_7wxnq"]
 size = Vector3(1, 0.33032227, 0.3479004)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v3v"]
+size = Vector3(11.021484, 0.3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v3v"]
+size = Vector3(10.75415, 0.34570313, 0.5576172)
+
 [node name="Paddle" type="Node3D" unique_id=157495520 node_paths=PackedStringArray("_left", "_right", "_paddle")]
 script = ExtResource("1_lg73m")
 _left = NodePath("left")
@@ -24,7 +30,17 @@ shape = SubResource("BoxShape3D_7wxnq")
 mesh = SubResource("BoxMesh_7wxnq")
 
 [node name="left" type="Node3D" parent="." unique_id=921922202]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.144292, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
 [node name="right" type="Node3D" parent="." unique_id=1321847726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4067612, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="wall" type="StaticBody3D" parent="." unique_id=674051695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0995755)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall" unique_id=1305712844]
+shape = SubResource("BoxShape3D_g4v3v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wall" unique_id=1450555231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.40752524, 0, 0, 0)
+mesh = SubResource("BoxMesh_g4v3v")

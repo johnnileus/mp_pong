@@ -13,6 +13,11 @@ public partial class NetworkManager : Node
     [Export] private int _maxClients = 8;
 
     [Signal] public delegate void OnPeersChangeEventHandler();
+
+    public bool IsHosting =>
+        Multiplayer.MultiplayerPeer is not OfflineMultiplayerPeer // offline peer is default
+        && Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected
+        && Multiplayer.IsServer();
     
     
     public override void _Ready() {
@@ -38,6 +43,22 @@ public partial class NetworkManager : Node
     }
 
     public void Join(string address) {
+        var current = Multiplayer.MultiplayerPeer;
+        
+        if (current != null && current is not OfflineMultiplayerPeer) {
+            var status = current.GetConnectionStatus();
+            if (status == MultiplayerPeer.ConnectionStatus.Connected) {
+                Logger.Info("Already connected");
+                return;
+            }
+            if (status == MultiplayerPeer.ConnectionStatus.Connecting) {
+                Logger.Info("Connection already in progress");
+                return;
+            }
+            current.Close();
+        }
+
+        
         var peer = new ENetMultiplayerPeer();
         peer.CreateClient(address, Port);
         Multiplayer.MultiplayerPeer = peer;

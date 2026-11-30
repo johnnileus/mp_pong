@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class GameManager : Node3D
@@ -9,40 +11,41 @@ public partial class GameManager : Node3D
     public override void _EnterTree() => Instance = this;
 
     #endregion
-    
-    [Export] public Paddle Paddle2;
-    [Export] public Ball Ball;
-    
-    private const int Port = 7777;
-    
-    private void OnPeerConnected(long id) { // when peer connects to server
-        if (!Multiplayer.IsServer()) return;
-    
-        Paddle2.SetMultiplayerAuthority((int)id);
-        Paddle2.Active = true;
-        GD.Print($"HOST: Paddle2 authority is now {Paddle2.GetMultiplayerAuthority()}, expected {id}");
-        Ball.Start();
-    }
-    
-    private void OnConnectedToServer() { // when this client connects to server
-        Paddle2.SetMultiplayerAuthority(Multiplayer.GetUniqueId());
-        Paddle2.Active = true;
-        GD.Print($"CLIENT: Paddle2 authority is now {Paddle2.GetMultiplayerAuthority()}, expected {Multiplayer.GetUniqueId()}");
-    }
 
+    [Export] private float _radius;
+    
+    [Export] private PackedScene _paddleObject;
 
-    public void Host(){
-        var peer = new ENetMultiplayerPeer();
-        peer.CreateServer(Port, maxClients: 1);
-        Multiplayer.MultiplayerPeer = peer;
-        Logger.Info("Host server started");
+    private List<Paddle> _paddles = new List<Paddle>();
+    
+    public void StartGame() {
+        if (!NetworkManager.Instance.IsHosting) { Logger.Info("Not hosting server"); return; }
+
+        int[] peers = Multiplayer.GetPeers();
+        if (peers.Length == 0) { Logger.Info("No players connected"); return; }
+        
+        var ids = new int[peers.Length + 1];
+        ids[0] = 1;
+        peers.CopyTo(ids, 1);
+
+        Rpc(MethodName.SpawnPaddles, ids); 
     }
 
-    public void Join(string address) {
-        var peer = new ENetMultiplayerPeer();
-        peer.CreateClient(address, Port);
-        Multiplayer.MultiplayerPeer = peer;
-        Logger.Info("Joined server " + address);
+    [Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = true,
+        TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void SpawnPaddles(int[] ids) {
+        Vector3 fwd = new Vector3(0, 0, _radius);
+        float degDiff = 2 * Single.Pi / ids.Length;
+
+        for (int i = 0; i < ids.Length; i++) {
+            var paddle = _paddleObject.Instantiate<Paddle>();
+            paddle.Name = $"Paddle_{ids[i]}";
+            paddle.Position = fwd.Rotated(Vector3.Up, i * degDiff);
+            paddle.SetMultiplayerAuthority(ids[i]);
+            AddChild(paddle);
+            paddle.LookAt(Vector3.Zero); 
+            paddle.Active = true;
+        }
     }
     
 }

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t7b0tj7fo7sx"]
 
-[ext_resource type="Script" uid="uid://0k1gg6be8uen" path="res://scenes/Ball.cs" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://0k1gg6be8uen" path="res://scripts/Ball.cs" id="1_7s4qf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7wxnq"]
 radius = 0.075

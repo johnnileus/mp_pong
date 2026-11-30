@@ -25,7 +25,7 @@ public partial class Paddle : Node3D{
 	public override void _PhysicsProcess(double delta){
 		
 		if (!Active || !IsMultiplayerAuthority())
-			return; // the other player's paddle, position comes from the synchronizer
+			return;
 
 		
 		float dir = Input.GetAxis("player_left", "player_right");
