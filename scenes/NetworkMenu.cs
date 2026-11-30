@@ -13,7 +13,7 @@ public partial class NetworkMenu : Control{
 		_hostButton.ButtonUp += OnHostButton;
 		_joinButton.ButtonUp += OnJoinButton;
 		_startButton.ButtonUp += OnStartButton;
-		NetworkManager.Instance.OnPeersChange += UpdatePlayerList;
+		NetworkHandler.Instance.OnPeersChange += UpdatePlayerList;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,11 +22,11 @@ public partial class NetworkMenu : Control{
 	}
 
 	public void OnHostButton(){
-		NetworkManager.Instance.Host();
+		NetworkHandler.Instance.Host();
 	}
 
 	public void OnJoinButton(){
-		NetworkManager.Instance.Join("127.0.0.1");
+		NetworkHandler.Instance.Join("127.0.0.1");
 	}
 
 	public void OnStartButton(){
@@ -39,7 +39,7 @@ public partial class NetworkMenu : Control{
 			child.QueueFree();
 		}
 
-		int[] peers = NetworkManager.Instance.Multiplayer.GetPeers();
+		int[] peers = NetworkHandler.Instance.Multiplayer.GetPeers();
 
 		foreach (var peer in peers) {
 			Label lbl =  new Label();

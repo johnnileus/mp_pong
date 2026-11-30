@@ -1,10 +1,10 @@
 using Godot;
 using System;
 
-public partial class NetworkManager : Node
+public partial class NetworkHandler : Node
 {
     #region Singleton
-    public static NetworkManager Instance {private set; get;}
+    public static NetworkHandler Instance {private set; get;}
     public override void _EnterTree() => Instance = this;
     #endregion
     

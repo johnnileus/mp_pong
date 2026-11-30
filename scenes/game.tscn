@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cfyugwepbk47i"]
 
 [ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/network_menu.tscn" id="1_iywne"]
-[ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/GameManager.cs" id="1_lbhrr"]
-[ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkManager.cs" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/Game/GameManager.cs" id="1_lbhrr"]
+[ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkHandler.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/paddle.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball.tscn" id="2_yqjtg"]
 
@@ -14,7 +14,8 @@ albedo_color = Color(0.6883924, 0.6070396, 0.5155993, 1)
 [node name="Game" type="Node3D" unique_id=1958497233]
 script = ExtResource("1_lbhrr")
 _radius = 2.25
-_paddleObject = ExtResource("1_uwrxv")
+_paddleScene = ExtResource("1_uwrxv")
+_ballScene = ExtResource("2_yqjtg")
 
 [node name="NetworkMenu" parent="." unique_id=926354634 instance=ExtResource("1_iywne")]
 
@@ -35,7 +36,3 @@ shadow_enabled = true
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, -0.15, 0)
 mesh = SubResource("PlaneMesh_7wxnq")
 surface_material_override/0 = SubResource("StandardMaterial3D_g4v3v")
-
-[node name="ball" parent="." unique_id=1937600836 instance=ExtResource("2_yqjtg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011269849, 0, -2.6845806)
-_speed = 30.0
