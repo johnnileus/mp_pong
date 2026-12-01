@@ -5,7 +5,6 @@ public partial class Ball : CharacterBody3D
 {
 	[Export] private float _speed = 10.0f;
 
-	private Vector3 _dir = new Vector3();
 	private bool _running;
 	
 	public void Start(){
@@ -24,6 +23,12 @@ public partial class Ball : CharacterBody3D
 		
 		if (Multiplayer.GetPeers().Length > 0)
 			Rpc(MethodName.SyncBall, GlobalPosition);
+	}
+
+	public void Reset(){
+		Position = new Vector3();
+		Velocity = Vector3.Forward.Rotated(Vector3.Up, GD.Randf() * Mathf.Tau) * _speed;
+		
 	}
 	
 	[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]

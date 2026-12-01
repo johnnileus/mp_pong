@@ -17,8 +17,8 @@ public partial class NetworkMenu : Control{
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+	public override void _Process(double delta){
+		
 	}
 
 	public void OnHostButton(){
@@ -31,8 +31,13 @@ public partial class NetworkMenu : Control{
 
 	public void OnStartButton(){
 		GameManager.Instance.StartGame();
+
 	}
 
+	public void PrintScoreList(){
+		
+	}
+	
 	public void UpdatePlayerList(){
 		foreach (var child in players.GetChildren()) {
 			players.RemoveChild(child);

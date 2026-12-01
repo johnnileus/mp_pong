@@ -14,17 +14,17 @@ public partial class GameManager : Node3D
 
     [Export] private float _tickRate = 30;
     private float _tickDelta;
+
+    private float _playerZoneWidth = 10f;
     
-    [Export] private float _radius;
-    
-    [Export] private PackedScene _paddleScene;
+    [Export] private PackedScene _playerZoneScene;
     [Export] private PackedScene _ballScene;
 
     public GameState State;
     private double _accumTime;
     private int _curTick;
     
-    private List<Paddle> _paddles = new List<Paddle>();
+    private List<PlayerZone> _paddles = new List<PlayerZone>();
 
     public override void _Ready(){
         _tickDelta = 1 / _tickRate;
@@ -37,6 +37,10 @@ public partial class GameManager : Node3D
         if (peers.Length == 0) { Logger.Info("No players connected"); return; }
         
         State = new GameState();
+        State.Scores[1] = 0;
+        foreach (var peer in peers) {
+            State.Scores[peer] = 0;
+        }
         State.TimeStarted = Time.GetTicksMsec();
         SyncState();
         var ids = new int[peers.Length + 1];
@@ -50,7 +54,6 @@ public partial class GameManager : Node3D
 
         if (State == null) return;
         
-        
         if (NetworkHandler.Instance.IsHosting) {
             _accumTime += delta;
             //change to run accumulated ticks
@@ -60,20 +63,31 @@ public partial class GameManager : Node3D
                 _curTick++;
             }
         }
-        else {
-            GD.Print($"Client {Multiplayer.MultiplayerPeer.GetUniqueId()} {State.CurrentTick}");
-
+        else { 
+            ClientTick();
         }
 
     }
 
+    public void ClientTick(){
+        
+    }
+    
     public void ServerTick(){
 
         State.TimePassed = Time.GetTicksMsec() - State.TimeStarted;
         State.CurrentTick = _curTick;
         SyncState();
     }
-
+    
+    public void OnGoalConceded(int id, Ball ball){
+        State.Scores[id] += 1;
+        foreach (var stateScore in State.Scores) {
+            GD.Print($"Score {stateScore.Key}: {stateScore.Value}");
+        }
+        ball.Reset();
+    }
+    
     private void SyncState(){
         
         byte[] data = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(State);
@@ -84,21 +98,25 @@ public partial class GameManager : Node3D
     private void SendState(byte[] data){
         GameState state = System.Text.Json.JsonSerializer.Deserialize<GameState>(data);
         if (state != null) State = state;
-        
     }
-
+ 
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void SpawnObjects(int[] ids) {
-        Vector3 fwd = new Vector3(0, 0, _radius);
+    private void SpawnObjects(int[] ids){
+        int plrCount = ids.Length;
+        float radius;
+        if (plrCount < 3) radius = 5f;
+        else radius = _playerZoneWidth / (2f * MathF.Tan(MathF.PI / ids.Length));
+        Vector3 fwd = new Vector3(0, 0, radius);
         float degDiff = 2 * Single.Pi / ids.Length;
 
         for (int i = 0; i < ids.Length; i++) {
-            var paddle = _paddleScene.Instantiate<Paddle>();
+            var paddle = _playerZoneScene.Instantiate<PlayerZone>();
             paddle.Name = $"Paddle_{ids[i]}";
             paddle.Position = fwd.Rotated(Vector3.Up, i * degDiff);
             paddle.SetMultiplayerAuthority(ids[i]);
             AddChild(paddle);
-            paddle.LookAt(Vector3.Zero); 
+            paddle.LookAt(Vector3.Zero);
+            paddle.playerID = ids[i];
             paddle.Active = true;
         }
         
@@ -108,5 +126,6 @@ public partial class GameManager : Node3D
         ball.Start();
 
     }
+    
     
 }

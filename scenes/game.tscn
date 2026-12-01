@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/network_menu.tscn" id="1_iywne"]
 [ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/Game/GameManager.cs" id="1_lbhrr"]
 [ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkHandler.cs" id="1_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/paddle.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/player_zone.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball.tscn" id="2_yqjtg"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7wxnq"]
@@ -13,8 +13,7 @@ albedo_color = Color(0.6883924, 0.6070396, 0.5155993, 1)
 
 [node name="Game" type="Node3D" unique_id=1958497233]
 script = ExtResource("1_lbhrr")
-_radius = 2.25
-_paddleScene = ExtResource("1_uwrxv")
+_playerZoneScene = ExtResource("1_uwrxv")
 _ballScene = ExtResource("2_yqjtg")
 
 [node name="NetworkMenu" parent="." unique_id=926354634 instance=ExtResource("1_iywne")]
@@ -25,7 +24,7 @@ _ballScene = ExtResource("2_yqjtg")
 script = ExtResource("1_lnu2h")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=840477807]
-transform = Transform3D(1, 0, 0, 0, 0.7627525, 0.6466906, 0, -0.6466906, 0.7627525, 0, 7.670686, 4.323538)
+transform = Transform3D(1, 0, 0, 0, 0.40763023, 0.9131471, 0, -0.9131471, 0.40763026, 0, 9.750867, 5.3347964)
 current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1443355343]
