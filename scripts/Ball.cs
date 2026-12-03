@@ -3,7 +3,7 @@ using System;
 
 public partial class Ball : CharacterBody3D
 {
-	[Export] private float _speed = 10.0f;
+	[Export] private float _speed = 3.0f;
 
 	private bool _running;
 	
@@ -18,9 +18,18 @@ public partial class Ball : CharacterBody3D
 			return;
 		
 		var collision = MoveAndCollide(Velocity * (float)delta);
-		if (collision != null)
-			Velocity = Velocity.Bounce(collision.GetNormal());
-		
+		if (collision != null) {
+			var collider = collision.GetCollider();
+			GD.Print(collider.GetType());
+			if (collider is Paddle paddle) {
+				Velocity = paddle.ParentZone.PaddleBounce(GlobalPosition, Velocity.Length());
+			}
+			else {
+				Velocity = Velocity.Bounce(collision.GetNormal());
+			}
+
+		}
+
 		if (Multiplayer.GetPeers().Length > 0)
 			Rpc(MethodName.SyncBall, GlobalPosition);
 	}

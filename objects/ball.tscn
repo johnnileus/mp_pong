@@ -9,6 +9,7 @@ radius = 0.075
 
 [node name="ball" type="CharacterBody3D" unique_id=1937600836]
 script = ExtResource("1_7s4qf")
+_speed = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=516635368]
 shape = SubResource("SphereShape3D_7wxnq")

@@ -15,7 +15,7 @@ public partial class GameManager : Node3D
     [Export] private float _tickRate = 30;
     private float _tickDelta;
 
-    private float _playerZoneWidth = 10f;
+    private float _playerZoneWidth = 5f;
     
     [Export] private PackedScene _playerZoneScene;
     [Export] private PackedScene _ballScene;
@@ -24,7 +24,7 @@ public partial class GameManager : Node3D
     private double _accumTime;
     private int _curTick;
     
-    private List<PlayerZone> _paddles = new List<PlayerZone>();
+    private List<PaddleZone> _paddles = new List<PaddleZone>();
 
     public override void _Ready(){
         _tickDelta = 1 / _tickRate;
@@ -82,9 +82,7 @@ public partial class GameManager : Node3D
     
     public void OnGoalConceded(int id, Ball ball){
         State.Scores[id] += 1;
-        foreach (var stateScore in State.Scores) {
-            GD.Print($"Score {stateScore.Key}: {stateScore.Value}");
-        }
+
         ball.Reset();
     }
     
@@ -110,7 +108,7 @@ public partial class GameManager : Node3D
         float degDiff = 2 * Single.Pi / ids.Length;
 
         for (int i = 0; i < ids.Length; i++) {
-            var paddle = _playerZoneScene.Instantiate<PlayerZone>();
+            var paddle = _playerZoneScene.Instantiate<PaddleZone>();
             paddle.Name = $"Paddle_{ids[i]}";
             paddle.Position = fwd.Rotated(Vector3.Up, i * degDiff);
             paddle.SetMultiplayerAuthority(ids[i]);

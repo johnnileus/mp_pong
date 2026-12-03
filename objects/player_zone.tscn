@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://cs5keu0ntwr26"]
 
-[ext_resource type="Script" uid="uid://c0xq0cdwnajws" path="res://scripts/PlayerZone.cs" id="1_m40bp"]
+[ext_resource type="Script" uid="uid://bi2ijbb7el2d5" path="res://scripts/PaddleZone.cs" id="1_m40bp"]
+[ext_resource type="Script" uid="uid://d0grcjtuscqmp" path="res://objects/Paddle.cs" id="2_13h8v"]
 [ext_resource type="Script" uid="uid://bukw4d1pxyq3" path="res://objects/PlayerGoal.cs" id="2_m40bp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7wxnq"]
-size = Vector3(1.0019531, 0.33569336, 0.35058594)
+size = Vector3(1, 0.3, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7wxnq"]
-size = Vector3(1, 0.33032227, 0.3479004)
+size = Vector3(1, 0.3, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lg73m"]
 size = Vector3(2.5, 0.3, 0.3)
@@ -22,23 +23,26 @@ size = Vector3(2.5, 0.3, 0.3)
 size = Vector3(2.5, 0.3, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v3v"]
-size = Vector3(10, 0.3, 0.3)
+size = Vector3(5, 0.3, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v3v"]
-size = Vector3(10, 0.3, 0.3)
+size = Vector3(5, 0.3, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8oq8c"]
-size = Vector3(10, 0.5, 0.2)
+size = Vector3(5, 0.5, 0.2)
 
-[node name="PlayerZone" type="Node3D" unique_id=157495520 node_paths=PackedStringArray("_left", "_right", "_paddle", "_collider")]
+[node name="PaddleZone" type="Node3D" unique_id=157495520 node_paths=PackedStringArray("_left", "_right", "_paddle", "_goalCollider")]
 script = ExtResource("1_m40bp")
 _left = NodePath("left")
 _right = NodePath("right")
 _speed = 1.0
+_paddleSize = 1.0
+_maxBounceAngle = 45.0
 _paddle = NodePath("Paddle")
-_collider = NodePath("PlayerGoal")
+_goalCollider = NodePath("PlayerGoal")
 
 [node name="Paddle" type="CharacterBody3D" parent="." unique_id=1486536550]
+script = ExtResource("2_13h8v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paddle" unique_id=1633062788]
 shape = SubResource("BoxShape3D_7wxnq")
@@ -55,7 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 [node name="model" type="Node3D" parent="." unique_id=1863445480]
 
 [node name="wall2" type="StaticBody3D" parent="model" unique_id=633040306]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 1)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 0, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="model/wall2" unique_id=2043081049]
 shape = SubResource("BoxShape3D_lg73m")
@@ -64,7 +68,7 @@ shape = SubResource("BoxShape3D_lg73m")
 mesh = SubResource("BoxMesh_76rfi")
 
 [node name="wall3" type="StaticBody3D" parent="model" unique_id=1861826232]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 1)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, 0, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="model/wall3" unique_id=1129887705]
 shape = SubResource("BoxShape3D_ssnb4")
