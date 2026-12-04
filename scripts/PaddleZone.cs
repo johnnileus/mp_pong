@@ -10,7 +10,7 @@ public partial class PaddleZone : Node3D{
 	[Export] private float _speed;
 	[Export] private float _paddleSize;
 
-	[Export] private float _maxBounceAngle;
+	[Export] private float _maxBounceOffset = 45f;
 	private float _pos; // 0 - 1
 	private bool _wasMoving;
 
@@ -29,7 +29,7 @@ public partial class PaddleZone : Node3D{
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _PhysicsProcess(double delta){
-		
+		DebugDraw3D.DrawLine(GlobalPosition, GlobalPosition + GlobalBasis.X * 10);
 		if (!Active || !IsMultiplayerAuthority())
 			return;
 
@@ -48,17 +48,13 @@ public partial class PaddleZone : Node3D{
 			Rpc(MethodName.SyncPos, _pos);                 // unreliable, every tick while moving
 		}
 	}
+	
+	public Vector3 PaddleBounce(Vector3 ballPos, Vector3 Velocity){
 
-	// change this, caps at max bounce angle no matter what, and bounces off the sides wrong
-	public Vector3 PaddleBounce(Vector3 ballPos, float speed){
-		Vector3 localPos = ToLocal(ballPos);
-		float offset = Mathf.Clamp(localPos.X / (_paddleSize / 2f), -1f, 1f);
-		
-		float angle = Mathf.DegToRad(offset * _maxBounceAngle);
-		Vector3 normal = -GlobalTransform.Basis.Z;
-		Vector3 dir = normal.Rotated(Vector3.Up, -angle);
-		GD.Print($"{angle} {dir} {normal}");
-		return dir.Normalized() * speed;
+		Vector3 offset = ballPos - _paddle.GlobalPosition;
+		float displacement = Mathf.Clamp(offset.Dot(GlobalBasis.X) / (_paddleSize / 2), -1, 1);
+
+		return Velocity.Bounce(GlobalBasis.Z).Rotated(Vector3.Up, Mathf.DegToRad(-displacement * _maxBounceOffset));
 	}
 	
 	private void UpdatePaddlePosition(){

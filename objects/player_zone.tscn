@@ -37,7 +37,6 @@ _left = NodePath("left")
 _right = NodePath("right")
 _speed = 1.0
 _paddleSize = 1.0
-_maxBounceAngle = 45.0
 _paddle = NodePath("Paddle")
 _goalCollider = NodePath("PlayerGoal")
 
