@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scenes/NetworkMenu.cs" id="1_7fcso"]
 
-[node name="NetworkMenu" type="Control" unique_id=926354634 node_paths=PackedStringArray("_hostButton", "_joinButton", "_startButton", "players")]
+[node name="NetworkMenu" type="Control" unique_id=926354634 node_paths=PackedStringArray("_hostButton", "_joinButton", "_startButton", "_serverMenu", "_players")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,40 +10,50 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7fcso")
-_hostButton = NodePath("Host")
-_joinButton = NodePath("Join")
-_startButton = NodePath("Start")
-players = NodePath("Players")
-
-[node name="Host" type="Button" parent="." unique_id=962494150]
-layout_mode = 0
-offset_left = 336.0
-offset_top = 73.0
-offset_right = 491.0
-offset_bottom = 141.0
-text = "Host
-"
-
-[node name="Join" type="Button" parent="." unique_id=899379274]
-layout_mode = 0
-offset_left = 336.0
-offset_top = 165.0
-offset_right = 492.0
-offset_bottom = 226.0
-text = "Join
-"
-
-[node name="Start" type="Button" parent="." unique_id=1119269843]
-layout_mode = 0
-offset_left = 337.0
-offset_top = 250.0
-offset_right = 493.0
-offset_bottom = 311.0
-text = "Start
-
-"
+_hostButton = NodePath("ServerMenu/Host")
+_joinButton = NodePath("ServerMenu/Join")
+_startButton = NodePath("ServerMenu/Start")
+_serverMenu = NodePath("ServerMenu")
+_players = NodePath("Players")
 
 [node name="Players" type="VBoxContainer" parent="." unique_id=652036134]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 266.0
+offset_top = 130.0
+offset_right = 306.0
+offset_bottom = 170.0
+
+[node name="ServerMenu" type="Control" parent="." unique_id=2068225945]
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 128.0
+offset_right = 120.0
+offset_bottom = 168.0
+
+[node name="Host" type="Button" parent="ServerMenu" unique_id=962494150]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 156.0
+offset_bottom = 70.0
+text = "Host
+"
+
+[node name="Join" type="Button" parent="ServerMenu" unique_id=899379274]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 94.0
+offset_right = 157.0
+offset_bottom = 155.0
+text = "Join
+"
+
+[node name="Start" type="Button" parent="ServerMenu" unique_id=1119269843]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 179.0
+offset_right = 158.0
+offset_bottom = 240.0
+text = "Start
+
+"

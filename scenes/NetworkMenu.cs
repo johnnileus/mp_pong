@@ -6,7 +6,8 @@ public partial class NetworkMenu : Control{
 	[Export] private Button _hostButton;
 	[Export] private Button _joinButton;
 	[Export] private Button _startButton;
-	[Export] private Control players;
+	[Export] private Control _serverMenu;
+	[Export] private Control _players;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready(){
@@ -31,6 +32,7 @@ public partial class NetworkMenu : Control{
 
 	public void OnStartButton(){
 		GameManager.Instance.StartGame();
+		_serverMenu.Hide();
 
 	}
 
@@ -39,8 +41,8 @@ public partial class NetworkMenu : Control{
 	}
 	
 	public void UpdatePlayerList(){
-		foreach (var child in players.GetChildren()) {
-			players.RemoveChild(child);
+		foreach (var child in _players.GetChildren()) {
+			_players.RemoveChild(child);
 			child.QueueFree();
 		}
 
@@ -49,7 +51,7 @@ public partial class NetworkMenu : Control{
 		foreach (var peer in peers) {
 			Label lbl =  new Label();
 			lbl.Text = peer.ToString();
-			players.AddChild(lbl);
+			_players.AddChild(lbl);
 		}
 
 	}

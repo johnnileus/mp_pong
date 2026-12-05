@@ -30,10 +30,8 @@ public partial class Ball : CharacterBody3D
 	private void Bounce(KinematicCollision3D collision){
 		
 		var collider = collision.GetCollider();
-		GD.Print(collider.GetType());
 		if (collider is Paddle paddle) {
 			if (collision.GetNormal().IsEqualApprox(-paddle.GlobalBasis.Z)) {
-				GD.Print($"{collision.GetNormal()} {-paddle.GlobalBasis.Z}");
 				
 				Velocity = paddle.ParentZone.PaddleBounce(GlobalPosition, Velocity);
 				return;
