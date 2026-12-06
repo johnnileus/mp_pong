@@ -54,7 +54,10 @@ public partial class PaddleZone : Node3D{
 		Vector3 offset = ballPos - _paddle.GlobalPosition;
 		float displacement = Mathf.Clamp(offset.Dot(GlobalBasis.X) / (_paddleSize / 2), -1, 1);
 
-		return Velocity.Bounce(GlobalBasis.Z).Rotated(Vector3.Up, Mathf.DegToRad(-displacement * _maxBounceOffset));
+		float scale = Velocity.Normalized().Dot(GlobalBasis.Z);
+		Vector3 result = Velocity.Bounce(GlobalBasis.Z).Rotated(Vector3.Up, Mathf.DegToRad(-displacement * _maxBounceOffset * scale));
+
+		return result;
 	}
 	
 	private void UpdatePaddlePosition(){
