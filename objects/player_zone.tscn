@@ -19,7 +19,6 @@ size = Vector3(5, 0.5, 0.2)
 script = ExtResource("1_m40bp")
 _left = NodePath("left")
 _right = NodePath("right")
-_speed = 1.0
 _paddleSize = 1.0
 _aliveModel = ExtResource("2_3ptto")
 _deadModel = ExtResource("3_q7rh5")
@@ -44,6 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -0.1)
 
 [node name="PlayerGoal" type="Area3D" parent="." unique_id=1699859807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6426791)
+collision_mask = 3
 script = ExtResource("2_m40bp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerGoal" unique_id=1055615164]

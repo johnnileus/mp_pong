@@ -134,8 +134,16 @@ public partial class GameManager : Node3D
         
         Ball ball = _ballScene.Instantiate<Ball>();
         AddChild(ball);
+        ball.Name = $"Ball_1";
         ball.Position = new Vector3();
         ball.Start();
+        
+        // Ball ball2 = _ballScene.Instantiate<Ball>();
+        // AddChild(ball2);
+        // ball.Name = $"Ball_2";
+        
+        // ball2.Position = new Vector3();
+        // ball2.Start();
 
     }
     

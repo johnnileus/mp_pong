@@ -24,7 +24,7 @@ public partial class NetworkHandler : Node
         Multiplayer.PeerConnected += id => EmitSignal(SignalName.OnPeersChange);
         Multiplayer.PeerDisconnected += id => EmitSignal(SignalName.OnPeersChange);
         Multiplayer.ConnectedToServer += () => EmitSignal(SignalName.OnPeersChange);
-        Multiplayer.ConnectionFailed += () => GD.PrintErr("Connection failed");
+        Multiplayer.ConnectionFailed += () => Logger.Error("Connection failed");
     }
 
     private void OnPeerConnected(long id){ //when a client connects to this server
