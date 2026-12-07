@@ -25,9 +25,15 @@ public partial class GameManager : Node3D
     private int _curTick;
     
     private List<PaddleZone> _paddles = new List<PaddleZone>();
-
+    
+    
+    [Signal] public delegate void GameStartedEventHandler();
+    [Signal] public delegate void GoalConcededEventHandler();
+    [Signal] public delegate void PlayerLostEventHandler(int id);
+    
     public override void _Ready(){
         _tickDelta = 1 / _tickRate;
+        
     }
 
     public void StartGame() {
@@ -37,9 +43,9 @@ public partial class GameManager : Node3D
         if (peers.Length == 0) { Logger.Info("No players connected"); return; }
         
         State = new GameState();
-        State.Scores[1] = 0;
+        State.Lives[1] = 3;
         foreach (var peer in peers) {
-            State.Scores[peer] = 0;
+            State.Lives[peer] = 3;
         }
         State.TimeStarted = Time.GetTicksMsec();
         SyncState();
@@ -47,6 +53,8 @@ public partial class GameManager : Node3D
         ids[0] = 1;
         peers.CopyTo(ids, 1);
 
+        EmitSignalGameStarted();
+        
         Rpc(MethodName.SpawnObjects, ids);
     }
 
@@ -81,7 +89,13 @@ public partial class GameManager : Node3D
     }
     
     public void OnGoalConceded(int id, Ball ball){
-        State.Scores[id] += 1;
+        State.Lives[id] -= 1;
+        if (State.Lives[id] <= 0) {
+            GD.Print("wonpnp");
+            EmitSignalPlayerLost(id);
+        }
+        SyncState();
+        EmitSignalGoalConceded();
 
         ball.Reset();
     }
@@ -114,7 +128,7 @@ public partial class GameManager : Node3D
             paddle.SetMultiplayerAuthority(ids[i]);
             AddChild(paddle);
             paddle.LookAt(Vector3.Zero);
-            paddle.playerID = ids[i];
+            paddle.PlayerID = ids[i];
             paddle.Active = true;
         }
         

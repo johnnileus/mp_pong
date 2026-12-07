@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3wotwe5l3d8o"]
 
-[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scenes/NetworkMenu.cs" id="1_7fcso"]
+[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scripts/NetworkMenu.cs" id="1_7fcso"]
 
 [node name="NetworkMenu" type="Control" unique_id=926354634 node_paths=PackedStringArray("_hostButton", "_joinButton", "_startButton", "_serverMenu", "_players")]
 layout_mode = 3

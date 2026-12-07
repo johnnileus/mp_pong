@@ -10,20 +10,33 @@ public partial class PaddleZone : Node3D{
 	[Export] private float _speed;
 	[Export] private float _paddleSize;
 
+	[Export] private PackedScene _aliveModel;
+	[Export] private PackedScene _deadModel;
+	
+
 	[Export] private float _maxBounceOffset = 45f;
 	private float _pos; // 0 - 1
-	private bool _wasMoving;
 
-	public int playerID;
+	public int PlayerID;
 
 	[Export] private Paddle _paddle;
 	[Export] private PlayerGoal _goalCollider;
+
+	private Node3D _paddleZoneModel;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready(){
+		
+		
+		
+		GameManager.Instance.PlayerLost += OnPlayerLost;
+
+		_paddleZoneModel = _aliveModel.Instantiate<Node3D>();
+		AddChild(_paddleZoneModel);
+		
 		_pos = .5f;
 		UpdatePaddlePosition();
-		_goalCollider.BallEntered += OnGoalConceded;
+		_goalCollider.BallEntered += BallEnteredGoal;
 		_paddle.ParentZone = this;
 	}
 
@@ -64,9 +77,25 @@ public partial class PaddleZone : Node3D{
 		_paddle.GlobalPosition = _left.GlobalPosition.Lerp(_right.GlobalPosition, _pos);
 	}
 	
+	private void BallEnteredGoal(Ball ball){
+		GameManager.Instance.OnGoalConceded(PlayerID, ball);
+	}
+
+	private void OnPlayerLost(int id){
+
+		GD.Print($"{id} {PlayerID} {Multiplayer.GetUniqueId()}");
+		if (id == PlayerID) {
+			Rpc(MethodName.RemovePaddle);
+		}
+	}
 	
-	private void OnGoalConceded(Ball ball){
-		GameManager.Instance.OnGoalConceded(playerID, ball);
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void RemovePaddle(){
+		_paddleZoneModel.QueueFree();
+		_paddleZoneModel = _deadModel.Instantiate<Node3D>();
+		AddChild(_paddleZoneModel);
+		Active = false;
+
 	}
 	
 	[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]

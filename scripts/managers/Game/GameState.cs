@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using Godot;
 
 public  class GameState{
-    public Dictionary<int, int> Scores { get; set; } = new() ; // <ID, Score>
+    public int PlayerCount {get;  set;}
+    public Dictionary<int, int> Lives { get; set; } = new() ; // <ID, Lives>
     
     public float TimeStarted { get; set; }
     public float TimePassed { get; set; }

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkHandler.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/player_zone.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bw0cwoq2g3ekc" path="res://scenes/game_ui.tscn" id="6_p57ef"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7wxnq"]
 
@@ -17,6 +18,9 @@ _playerZoneScene = ExtResource("1_uwrxv")
 _ballScene = ExtResource("2_yqjtg")
 
 [node name="NetworkMenu" parent="." unique_id=926354634 instance=ExtResource("1_iywne")]
+
+[node name="GameUI" parent="." unique_id=703462875 instance=ExtResource("6_p57ef")]
+mouse_filter = 2
 
 [node name="Managers" type="Node3D" parent="." unique_id=581170712]
 

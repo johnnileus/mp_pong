@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bw0cwoq2g3ekc"]
+
+[ext_resource type="Script" uid="uid://dehk44xn1tkwv" path="res://scripts/GameUI.cs" id="1_yubou"]
+
+[node name="GameUI" type="Control" unique_id=703462875 node_paths=PackedStringArray("_players")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yubou")
+_players = NodePath("PlayerList")
+
+[node name="PlayerList" type="VBoxContainer" parent="." unique_id=2082659979]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
