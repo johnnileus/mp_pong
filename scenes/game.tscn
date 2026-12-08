@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/network_menu.tscn" id="1_iywne"]
 [ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/Game/GameManager.cs" id="1_lbhrr"]
-[ext_resource type="Script" uid="uid://uldwwhjg3yiq" path="res://scripts/managers/NetworkHandler.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/player_zone.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bw0cwoq2g3ekc" path="res://scenes/game_ui.tscn" id="6_p57ef"]
@@ -23,9 +22,6 @@ _ballScene = ExtResource("2_yqjtg")
 mouse_filter = 2
 
 [node name="Managers" type="Node3D" parent="." unique_id=581170712]
-
-[node name="NetworkManager" type="Node3D" parent="Managers" unique_id=1245158193]
-script = ExtResource("1_lnu2h")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=840477807]
 transform = Transform3D(1, 0, 0, 0, 0.40763023, 0.9131471, 0, -0.9131471, 0.40763026, 0, 9.750867, 5.3347964)

@@ -91,7 +91,6 @@ public partial class GameManager : Node3D
     public void OnGoalConceded(int id, Ball ball){
         State.Lives[id] -= 1;
         if (State.Lives[id] <= 0) {
-            GD.Print("wonpnp");
             EmitSignalPlayerLost(id);
         }
         SyncState();

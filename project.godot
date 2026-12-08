@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 LoggerGlobal="*uid://ce6bkulcqd3r0"
+SceneManager="*uid://mqji3b2qr2lp"
+NetworkHandler="*uid://uldwwhjg3yiq"
 
 [debug_draw_3d]
 

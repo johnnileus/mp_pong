@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ylsnmvx0g5cl"]
+
+[ext_resource type="Script" uid="uid://2uaa7dq508xi" path="res://scripts/MainMenu.cs" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://cfyugwepbk47i" path="res://scenes/game.tscn" id="2_ekxnf"]
+
+[node name="MainMenu" type="Node3D" unique_id=987791960 node_paths=PackedStringArray("_play", "_quit")]
+script = ExtResource("1_l6cm7")
+_gameScene = ExtResource("2_ekxnf")
+_play = NodePath("CanvasLayer/VBoxContainer/Play")
+_quit = NodePath("CanvasLayer/VBoxContainer/Quit")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=95872932]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1669889485]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -46.5
+offset_right = 250.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=213005961]
+layout_mode = 2
+text = "pong game!"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=545577968]
+layout_mode = 2
+text = "Create Server
+
+"
+
+[node name="Quit" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1514515772]
+layout_mode = 2
+text = "Quit"

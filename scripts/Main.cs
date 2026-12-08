@@ -15,14 +15,8 @@ public partial class Main : Node
         CallDeferred(nameof(GoToGame));
     }
 
-    private void GoToGame()
-    {
-        if (_startupScene != null) {
-            GetTree().ChangeSceneToPacked(_startupScene);
-        }
-        else {
-            Logger.Error("Startup Scene is null");
-        }
+    private void GoToGame(){
+        SceneManager.Instance.ChangeScene(_startupScene);
     }
     
 }

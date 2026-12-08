@@ -57,7 +57,6 @@ public partial class Ball : CharacterBody3D
 				return;
 			}
 		}
-		GD.Print(collider.GetType().Name);
 		Velocity = Velocity.Bounce(collision.GetNormal());
 
 	}
