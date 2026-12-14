@@ -14,7 +14,7 @@ public partial class NetworkHandler : Node
 
     [Signal] public delegate void OnPeersChangeEventHandler();
 
-    public bool IsHosting =>
+    public bool IsHosting => // is connected, is the server, and is not offline
         Multiplayer.MultiplayerPeer is not OfflineMultiplayerPeer // offline peer is default
         && Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected
         && Multiplayer.IsServer();
@@ -36,6 +36,8 @@ public partial class NetworkHandler : Node
     }
 
     public void Host(){
+        var current = Multiplayer.MultiplayerPeer;
+        
         var peer = new ENetMultiplayerPeer();
         peer.CreateServer(Port, maxClients: _maxClients);
         Multiplayer.MultiplayerPeer = peer;

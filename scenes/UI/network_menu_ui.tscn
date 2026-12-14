@@ -1,20 +1,23 @@
 [gd_scene format=3 uid="uid://c3wotwe5l3d8o"]
 
-[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scripts/NetworkMenu.cs" id="1_7fcso"]
+[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scripts/NetworkMenu.cs" id="1_fxlqf"]
+[ext_resource type="PackedScene" uid="uid://cfyugwepbk47i" path="res://scenes/game.tscn" id="2_0y14y"]
 
-[node name="NetworkMenu" type="Control" unique_id=926354634 node_paths=PackedStringArray("_hostButton", "_joinButton", "_startButton", "_serverMenu", "_players")]
+[node name="NetworkMenu" type="Control" unique_id=926354634 node_paths=PackedStringArray("_hostButton", "_joinButton", "_startButton", "_backButton", "_serverMenu", "_players")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_7fcso")
+script = ExtResource("1_fxlqf")
 _hostButton = NodePath("ServerMenu/Host")
 _joinButton = NodePath("ServerMenu/Join")
 _startButton = NodePath("ServerMenu/Start")
+_backButton = NodePath("ServerMenu/Back")
 _serverMenu = NodePath("ServerMenu")
 _players = NodePath("Players")
+_gameScene = ExtResource("2_0y14y")
 
 [node name="Players" type="VBoxContainer" parent="." unique_id=652036134]
 layout_mode = 0
@@ -57,3 +60,11 @@ offset_bottom = 240.0
 text = "Start
 
 "
+
+[node name="Back" type="Button" parent="ServerMenu" unique_id=997523954]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 264.0
+offset_right = 161.0
+offset_bottom = 325.0
+text = "Go back"

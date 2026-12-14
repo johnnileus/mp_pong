@@ -1,20 +1,25 @@
 using Godot;
 using System;
 
-public partial class NetworkMenu : Control{
+public partial class NetworkMenu : UIBase{
 
 	[Export] private Button _hostButton;
 	[Export] private Button _joinButton;
 	[Export] private Button _startButton;
+	[Export] private Button _backButton;
 	[Export] private Control _serverMenu;
 	[Export] private Control _players;
+    [Export] private PackedScene _gameScene;
+	
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready(){
 		_hostButton.ButtonUp += OnHostButton;
 		_joinButton.ButtonUp += OnJoinButton;
 		_startButton.ButtonUp += OnStartButton;
+		_backButton.ButtonUp += OnBackButton;
 		NetworkHandler.Instance.OnPeersChange += UpdatePlayerList;
+		UpdatePlayerList();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,9 +36,11 @@ public partial class NetworkMenu : Control{
 	}
 
 	public void OnStartButton(){
-		GameManager.Instance.StartGame();
-		_serverMenu.Hide();
+        Rpc(MethodName.StartGame);
+	}
 
+	public void OnBackButton(){
+		UIManager.Instance.PopUI();
 	}
 
 	public void PrintScoreList(){
@@ -53,7 +60,17 @@ public partial class NetworkMenu : Control{
 			lbl.Text = peer.ToString();
 			_players.AddChild(lbl);
 		}
+	}
 
+	public override void _ExitTree(){
+		NetworkHandler.Instance.OnPeersChange -= UpdatePlayerList;
+	}
+	
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void StartGame(){
+		UIManager.Instance.ClearUI();
+		SceneManager.Instance.ChangeScene(_gameScene);
+		GameManager.Instance.StartGame();
 	}
 	
 }

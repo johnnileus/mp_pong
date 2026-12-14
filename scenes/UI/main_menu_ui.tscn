@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ciqb34sxeaorh"]
+
+[ext_resource type="Script" uid="uid://2uaa7dq508xi" path="res://scripts/managers/UI/UIScreens/UIMainMenu.cs" id="1_4rwbu"]
+[ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/UI/network_menu_ui.tscn" id="3_7dcaa"]
+
+[node name="MainMenuUI" type="Control" unique_id=1809455860 node_paths=PackedStringArray("_play", "_quit")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_4rwbu")
+_networkMenu = ExtResource("3_7dcaa")
+_play = NodePath("VBoxContainer/Play")
+_quit = NodePath("VBoxContainer/Quit")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1357001822]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 306.0
+offset_top = 257.5
+offset_right = 806.0
+offset_bottom = 350.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1412180119]
+layout_mode = 2
+text = "pong game!"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1308333457]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Multiplayer
+"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=9926295]
+layout_mode = 2
+text = "Quit"

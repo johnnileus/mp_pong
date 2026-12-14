@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 
-public partial class GameManager : Node3D
+public partial class GameManager : Node
 {
     
     #region Singleton
@@ -42,6 +42,7 @@ public partial class GameManager : Node3D
         int[] peers = Multiplayer.GetPeers();
         if (peers.Length == 0) { Logger.Info("No players connected"); return; }
         
+        GD.Print($"StartGame on instance {GetInstanceId()} peer {Multiplayer.GetUniqueId()}");
         State = new GameState();
         State.Lives[1] = 3;
         foreach (var peer in peers) {
@@ -59,7 +60,8 @@ public partial class GameManager : Node3D
     }
 
     public override void _Process(double delta){
-
+        
+        
         if (State == null) return;
         
         if (NetworkHandler.Instance.IsHosting) {
@@ -89,6 +91,7 @@ public partial class GameManager : Node3D
     }
     
     public void OnGoalConceded(int id, Ball ball){
+        GD.Print($"Goal on instance {GetInstanceId()} peer {Multiplayer.GetUniqueId()} state null={State == null}");
         State.Lives[id] -= 1;
         if (State.Lives[id] <= 0) {
             EmitSignalPlayerLost(id);
@@ -100,7 +103,6 @@ public partial class GameManager : Node3D
     }
     
     private void SyncState(){
-        
         byte[] data = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(State);
         Rpc(MethodName.SendState, data);
     }
@@ -130,12 +132,15 @@ public partial class GameManager : Node3D
             paddle.PlayerID = ids[i];
             paddle.Active = true;
         }
+
+
         
         Ball ball = _ballScene.Instantiate<Ball>();
         AddChild(ball);
         ball.Name = $"Ball_1";
         ball.Position = new Vector3();
         ball.Start();
+        
         
         // Ball ball2 = _ballScene.Instantiate<Ball>();
         // AddChild(ball2);
