@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cs5keu0ntwr26"]
 
-[ext_resource type="Script" uid="uid://bi2ijbb7el2d5" path="res://scripts/PaddleZone.cs" id="1_m40bp"]
-[ext_resource type="PackedScene" uid="uid://c2fv3owuki56n" path="res://objects/alive_paddle_zone.tscn" id="2_3ptto"]
-[ext_resource type="Script" uid="uid://d0grcjtuscqmp" path="res://objects/Paddle.cs" id="2_13h8v"]
-[ext_resource type="Script" uid="uid://bukw4d1pxyq3" path="res://objects/PlayerGoal.cs" id="2_m40bp"]
-[ext_resource type="PackedScene" uid="uid://bs5vlo3t3s5cg" path="res://objects/dead_paddle_zone.tscn" id="3_q7rh5"]
+[ext_resource type="Script" uid="uid://bi2ijbb7el2d5" path="res://objects/paddle/PaddleZone.cs" id="1_m40bp"]
+[ext_resource type="PackedScene" uid="uid://c2fv3owuki56n" path="res://objects/paddle/alive_paddle_zone.tscn" id="2_3ptto"]
+[ext_resource type="Script" uid="uid://d0grcjtuscqmp" path="res://objects/paddle/Paddle.cs" id="2_13h8v"]
+[ext_resource type="Script" uid="uid://bukw4d1pxyq3" path="res://objects/paddle/PlayerGoal.cs" id="2_m40bp"]
+[ext_resource type="PackedScene" uid="uid://bs5vlo3t3s5cg" path="res://objects/paddle/dead_paddle_zone.tscn" id="3_q7rh5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7wxnq"]
 size = Vector3(1, 0.3, 0.3)

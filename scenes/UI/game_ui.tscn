@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bw0cwoq2g3ekc"]
 
-[ext_resource type="Script" uid="uid://dehk44xn1tkwv" path="res://scripts/GameUI.cs" id="1_yubou"]
+[ext_resource type="Script" uid="uid://dehk44xn1tkwv" path="res://scripts/managers/UI/GameUI.cs" id="1_yubou"]
 
 [node name="GameUI" type="Control" unique_id=703462875 node_paths=PackedStringArray("_players")]
 layout_mode = 3

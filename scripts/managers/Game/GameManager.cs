@@ -28,8 +28,8 @@ public partial class GameManager : Node
     
     
     [Signal] public delegate void GameStartedEventHandler();
-    [Signal] public delegate void GoalConcededEventHandler();
-    [Signal] public delegate void PlayerLostEventHandler(int id);
+    [Signal] public delegate void GoalConcededEventHandler(); //ball hits player's goal
+    [Signal] public delegate void PlayerLostEventHandler(int id); //player goes to 0 lives
     
     public override void _Ready(){
         _tickDelta = 1 / _tickRate;
@@ -91,7 +91,6 @@ public partial class GameManager : Node
     }
     
     public void OnGoalConceded(int id, Ball ball){
-        GD.Print($"Goal on instance {GetInstanceId()} peer {Multiplayer.GetUniqueId()} state null={State == null}");
         State.Lives[id] -= 1;
         if (State.Lives[id] <= 0) {
             EmitSignalPlayerLost(id);

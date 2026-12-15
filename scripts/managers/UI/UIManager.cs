@@ -30,7 +30,7 @@ public partial class UIManager : Node{
         AddChild(temp);
         _uiStack.Push((temp, ui));
         
-        Logger.Info($"Loaded: {temp.GetName()}");
+        // Logger.Info($"Loaded: {temp.GetName()}");
 
     }
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wneyqaljn8pp" path="res://scripts/managers/Game/GameManager.cs" id="1_yrf8t"]
 [ext_resource type="PackedScene" uid="uid://cs5keu0ntwr26" path="res://objects/player_zone.tscn" id="2_j7dg0"]
-[ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball.tscn" id="3_xq5fq"]
+[ext_resource type="PackedScene" uid="uid://t7b0tj7fo7sx" path="res://objects/ball/ball.tscn" id="3_xq5fq"]
 
 [node name="GameManager" type="Node" unique_id=956966787]
 script = ExtResource("1_yrf8t")

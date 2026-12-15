@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t7b0tj7fo7sx"]
 
-[ext_resource type="Script" uid="uid://0k1gg6be8uen" path="res://scripts/Ball.cs" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://0k1gg6be8uen" path="res://objects/ball/Ball.cs" id="1_etdk3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7wxnq"]
 radius = 0.075
@@ -9,7 +9,7 @@ radius = 0.075
 
 [node name="ball" type="CharacterBody3D" unique_id=1937600836]
 collision_layer = 2
-script = ExtResource("1_7s4qf")
+script = ExtResource("1_etdk3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=516635368]
 shape = SubResource("SphereShape3D_7wxnq")
