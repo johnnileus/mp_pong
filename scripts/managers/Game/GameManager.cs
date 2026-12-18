@@ -122,6 +122,8 @@ public partial class GameManager : Node
         float degDiff = 2 * Single.Pi / ids.Length;
 
         for (int i = 0; i < ids.Length; i++) {
+            var id = ids[i];
+
             var paddle = _playerZoneScene.Instantiate<PaddleZone>();
             paddle.Name = $"Paddle_{ids[i]}";
             paddle.Position = fwd.Rotated(Vector3.Up, i * degDiff);
@@ -130,11 +132,19 @@ public partial class GameManager : Node
             paddle.LookAt(Vector3.Zero);
             paddle.PlayerID = ids[i];
             paddle.Active = true;
+            GD.Print($"ASD {ids[i]} {Multiplayer.MultiplayerPeer.GetUniqueId() }");
+            if (ids[i] == Multiplayer.MultiplayerPeer.GetUniqueId()) {
+                GD.Print("aa");
+                var camera = new Camera3D();
+                paddle.AddChild(camera);
+                camera.Transform = paddle.CameraTransform;
+            }
+            
         }
 
 
         
-        Ball ball = _ballScene.Instantiate<Ball>();
+        Ball ball = _ballScene.Instantiate<Ball>(); 
         AddChild(ball);
         ball.Name = $"Ball_1";
         ball.Position = new Vector3();

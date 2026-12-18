@@ -15,7 +15,7 @@ size = Vector3(1, 0.3, 0.3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8oq8c"]
 size = Vector3(5, 0.5, 0.2)
 
-[node name="PaddleZone" type="Node3D" unique_id=157495520 node_paths=PackedStringArray("_left", "_right", "_paddle", "_goalCollider")]
+[node name="PaddleZone" type="Node3D" unique_id=157495520 node_paths=PackedStringArray("_left", "_right", "_paddle", "_goalCollider", "_cameraNode")]
 script = ExtResource("1_m40bp")
 _left = NodePath("left")
 _right = NodePath("right")
@@ -24,6 +24,7 @@ _aliveModel = ExtResource("2_3ptto")
 _deadModel = ExtResource("3_q7rh5")
 _paddle = NodePath("Paddle")
 _goalCollider = NodePath("PlayerGoal")
+_cameraNode = NodePath("CameraNode")
 
 [node name="Paddle" type="CharacterBody3D" parent="." unique_id=1486536550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
@@ -48,3 +49,6 @@ script = ExtResource("2_m40bp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerGoal" unique_id=1055615164]
 shape = SubResource("BoxShape3D_8oq8c")
+
+[node name="CameraNode" type="Node3D" parent="." unique_id=473053531]
+transform = Transform3D(1, 0, 0, 0, 0.6109485, 0.79167044, 0, -0.79167044, 0.6109485, 0, 8.651424, 2.355531)

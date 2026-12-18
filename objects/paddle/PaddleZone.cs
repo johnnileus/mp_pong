@@ -22,6 +22,9 @@ public partial class PaddleZone : Node3D{
     [Export] private PackedScene _deadModel;
     [Export] private Paddle _paddle;
     [Export] private PlayerGoal _goalCollider;
+    [Export] private Node3D _cameraNode;
+
+    public Transform3D CameraTransform;
 
     private Node3D _paddleZoneModel;
 
@@ -29,7 +32,8 @@ public partial class PaddleZone : Node3D{
     public override void _Ready(){
 
        GameManager.Instance.PlayerLost += OnPlayerLost;
-
+       CameraTransform = _cameraNode.Transform;
+       
        _paddleZoneModel = _aliveModel.Instantiate<Node3D>();
        AddChild(_paddleZoneModel);
 

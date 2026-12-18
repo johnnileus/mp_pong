@@ -70,7 +70,9 @@ public partial class NetworkMenu : UIBase{
 	private void StartGame(){
 		UIManager.Instance.ClearUI();
 		SceneManager.Instance.ChangeScene(_gameScene);
-		GameManager.Instance.StartGame();
+		if (NetworkHandler.Instance.IsHosting) {
+			GameManager.Instance.StartGame();
+		}
 	}
 	
 }

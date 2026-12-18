@@ -14,10 +14,6 @@ mouse_filter = 2
 
 [node name="Managers" type="Node3D" parent="." unique_id=581170712]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=840477807]
-transform = Transform3D(1, 0, 0, 0, 0.40763023, 0.9131471, 0, -0.9131471, 0.40763026, 0, 9.750867, 5.3347964)
-current = true
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1443355343]
 transform = Transform3D(0.87906957, -0.29476625, -0.37463278, 0.23455301, -0.41671827, 0.87825453, -0.41499606, -0.8599181, -0.29718596, 0, 0, 0)
 shadow_enabled = true
