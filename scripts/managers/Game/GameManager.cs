@@ -13,6 +13,7 @@ public partial class GameManager : Node
     #endregion
 
     [Export] private float _tickRate = 30;
+    [Export] private int _startingLives = 3;
     private float _tickDelta;
 
     private float _playerZoneWidth = 5f;
@@ -20,6 +21,7 @@ public partial class GameManager : Node
     [Export] private PackedScene _playerZoneScene;
     [Export] private PackedScene _ballScene;
 
+    
     public GameState State;
     private double _accumTime;
     private int _curTick;
@@ -27,15 +29,27 @@ public partial class GameManager : Node
     private List<PaddleZone> _paddles = new List<PaddleZone>();
     
     
+    [Signal] public delegate void OnPlayerJoinEventHandler(int id);
+    
+    
     [Signal] public delegate void GameStartedEventHandler();
     [Signal] public delegate void GoalConcededEventHandler(); //ball hits player's goal
     [Signal] public delegate void PlayerLostEventHandler(int id); //player goes to 0 lives
+
     
     public override void _Ready(){
-        _tickDelta = 1 / _tickRate;
-        
-    }
 
+        Multiplayer.PeerConnected += id => OnPlayerJoined((int)id);
+        Multiplayer.PeerDisconnected += id => OnPlayerLeft((int)id);
+        
+        _tickDelta = 1 / _tickRate;
+        State = new GameState();
+        State.PlayerIDs = new List<int>();
+        State.Lives[1] = _startingLives;
+        State.PlayerIDs.Add(1);
+
+    }
+    
     public void StartGame() {
         if (!NetworkHandler.Instance.IsHosting) { Logger.Info("Not hosting server"); return; }
 
@@ -43,12 +57,7 @@ public partial class GameManager : Node
         if (peers.Length == 0) { Logger.Info("No players connected"); return; }
         
         GD.Print($"StartGame on instance {GetInstanceId()} peer {Multiplayer.GetUniqueId()}");
-        State = new GameState();
-        State.Lives[1] = 3;
-        foreach (var peer in peers) {
-            State.Lives[peer] = 3;
-        }
-        State.TimeStarted = Time.GetTicksMsec();
+
         SyncState();
         var ids = new int[peers.Length + 1];
         ids[0] = 1;
@@ -88,6 +97,20 @@ public partial class GameManager : Node
         State.TimePassed = Time.GetTicksMsec() - State.TimeStarted;
         State.CurrentTick = _curTick;
         SyncState();
+    }
+
+    public void OnPlayerJoined(int id){
+        GD.Print($"Player joined with {id}");
+        State.PlayerIDs.Add(id);
+        foreach (var statePlayerID in State.PlayerIDs) {
+        }
+        State.Lives[id] = 3;
+        
+        EmitSignalOnPlayerJoin(id);
+    }
+
+    public void OnPlayerLeft(int id){
+        
     }
     
     public void OnGoalConceded(int id, Ball ball){

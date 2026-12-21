@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ciqb34sxeaorh"]
 
 [ext_resource type="Script" uid="uid://2uaa7dq508xi" path="res://scripts/managers/UI/UIScreens/UIMainMenu.cs" id="1_4rwbu"]
-[ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/UI/network_menu_ui.tscn" id="3_7dcaa"]
+[ext_resource type="PackedScene" uid="uid://c3wotwe5l3d8o" path="res://scenes/UI/server_menu_ui.tscn" id="3_7dcaa"]
 
 [node name="MainMenuUI" type="Control" unique_id=1809455860 node_paths=PackedStringArray("_play", "_quit")]
 layout_mode = 3

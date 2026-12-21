@@ -27,11 +27,6 @@ public partial class NetworkHandler : Node
         Multiplayer.ConnectionFailed += () => Logger.Error("Connection failed");
     }
 
-    private void OnPeerConnected(long id){ //when a client connects to this server
-        if (!Multiplayer.IsServer()) return;
-        EmitSignal(SignalName.OnPeersChange);
-    }
-
     private void OnConnectedToServer(){  // when this client connects to server
     }
 

@@ -27,7 +27,6 @@ _goalCollider = NodePath("PlayerGoal")
 _cameraNode = NodePath("CameraNode")
 
 [node name="Paddle" type="CharacterBody3D" parent="." unique_id=1486536550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 script = ExtResource("2_13h8v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paddle" unique_id=1633062788]

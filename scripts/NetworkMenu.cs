@@ -10,6 +10,7 @@ public partial class NetworkMenu : UIBase{
 	[Export] private Control _serverMenu;
 	[Export] private Control _players;
     [Export] private PackedScene _gameScene;
+    [Export] private PackedScene _lobbyMenu;
 	
 	
 	// Called when the node enters the scene tree for the first time.
@@ -29,6 +30,7 @@ public partial class NetworkMenu : UIBase{
 
 	public void OnHostButton(){
 		NetworkHandler.Instance.Host();
+		UIManager.Instance.AddUI(_lobbyMenu);
 	}
 
 	public void OnJoinButton(){

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dc6gtxpft3eqh"]
+
+[ext_resource type="Script" uid="uid://bouoovtndhkha" path="res://scenes/UI/lobby/PlayerLabel.cs" id="1_2hmyv"]
+
+[node name="PlayerLabel" type="HBoxContainer" unique_id=1467934584 node_paths=PackedStringArray("_label", "_colorRect")]
+custom_minimum_size = Vector2(128, 48)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2hmyv")
+_label = NodePath("Label")
+_colorRect = NodePath("ColorRect")
+
+[node name="Label" type="Label" parent="." unique_id=850705125]
+layout_mode = 2
+text = "Player name"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2143789944]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+color = Color(0.7397895, 1.9372628e-06, 9.62615e-07, 1)
