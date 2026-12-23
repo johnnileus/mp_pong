@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 public partial class GameManager : Node
@@ -29,7 +30,8 @@ public partial class GameManager : Node
     private List<PaddleZone> _paddles = new List<PaddleZone>();
     
     
-    [Signal] public delegate void OnPlayerJoinEventHandler(int id);
+    [Signal] public delegate void PlayerListChangedEventHandler();
+    [Signal] public delegate void OnStateSyncedEventHandler();
     
     
     [Signal] public delegate void GameStartedEventHandler();
@@ -38,7 +40,6 @@ public partial class GameManager : Node
 
     
     public override void _Ready(){
-
         Multiplayer.PeerConnected += id => OnPlayerJoined((int)id);
         Multiplayer.PeerDisconnected += id => OnPlayerLeft((int)id);
         
@@ -100,17 +101,23 @@ public partial class GameManager : Node
     }
 
     public void OnPlayerJoined(int id){
-        GD.Print($"Player joined with {id}");
-        State.PlayerIDs.Add(id);
-        foreach (var statePlayerID in State.PlayerIDs) {
-        }
-        State.Lives[id] = 3;
+        GD.Print($"GameManager, player joined with {id}");
         
-        EmitSignalOnPlayerJoin(id);
+        if (!NetworkHandler.Instance.IsHosting) return;
+        State.PlayerIDs.Add(id);
+        State.Lives[id] = 3;
+        SyncState();
+        EmitSignalPlayerListChanged();
     }
 
     public void OnPlayerLeft(int id){
         
+        
+        GD.Print($"GameManager, player left with {id}");
+        if (!NetworkHandler.Instance.IsHosting) return;
+        State.PlayerIDs.Remove(id);
+        SyncState();
+        EmitSignalPlayerListChanged();
     }
     
     public void OnGoalConceded(int id, Ball ball){
@@ -127,12 +134,17 @@ public partial class GameManager : Node
     private void SyncState(){
         byte[] data = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(State);
         Rpc(MethodName.SendState, data);
+        EmitSignalOnStateSynced();
     }
     
     [Rpc(TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void SendState(byte[] data){
         GameState state = System.Text.Json.JsonSerializer.Deserialize<GameState>(data);
-        if (state != null) State = state;
+        if (state == null) return;
+        State = state;
+        
+        bool changed = !State.PlayerIDs.SequenceEqual(state.PlayerIDs);
+        if (changed) EmitSignalPlayerListChanged();
     }
  
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]

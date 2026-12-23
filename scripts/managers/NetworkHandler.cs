@@ -61,4 +61,11 @@ public partial class NetworkHandler : Node
         Multiplayer.MultiplayerPeer = peer;
         Logger.Info("Joined server " + address + " with ID: " + peer.GetUniqueId());
     }
+
+    public void Quit() {
+        var current = Multiplayer.MultiplayerPeer;
+        current.Close();
+        Multiplayer.MultiplayerPeer = null;
+        Logger.Info("Quit server");
+    }
 }

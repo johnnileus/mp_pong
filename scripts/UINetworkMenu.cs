@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class NetworkMenu : UIBase{
+public partial class UINetworkMenu : UIBase{
 
 	[Export] private Button _hostButton;
 	[Export] private Button _joinButton;
@@ -35,6 +35,7 @@ public partial class NetworkMenu : UIBase{
 
 	public void OnJoinButton(){
 		NetworkHandler.Instance.Join("127.0.0.1");
+		UIManager.Instance.AddUI(_lobbyMenu);
 	}
 
 	public void OnStartButton(){
