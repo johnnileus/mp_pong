@@ -19,11 +19,13 @@ public partial class UILobbyMenu : UIBase {
     public override void _Ready() {
 
         GameManager.Instance.PlayerListChanged += ReloadPlayerList;
+        GameManager.Instance.SessionEnd += OnSessionEnd;
         foreach (var node in _playerList.GetChildren()) {
             node.QueueFree();
         }
 
         _startButton.ButtonUp += StartGame;
+        _quitButton.ButtonUp += QuitLobby;
         ReloadPlayerList();
     }
 
@@ -53,7 +55,9 @@ public partial class UILobbyMenu : UIBase {
         }
     }
 
-    private void QuitLobby() { }
+    private void QuitLobby() {
+        GameManager.Instance.QuitServer();
+    }
 
     //move this to gamemanager
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -67,5 +71,13 @@ public partial class UILobbyMenu : UIBase {
 
     public override void _ExitTree() {
         GameManager.Instance.PlayerListChanged -= ReloadPlayerList;
+        GameManager.Instance.SessionEnd -= OnSessionEnd; // add this
+    }
+    
+    private void OnSessionEnd() {
+        GD.Print("aa");
+        
+        UIManager.Instance.PopUI();
+        QueueFree();
     }
 }

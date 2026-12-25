@@ -32,6 +32,7 @@ public partial class GameManager : Node
     
     [Signal] public delegate void PlayerListChangedEventHandler();
     [Signal] public delegate void OnStateSyncedEventHandler();
+    [Signal] public delegate void SessionEndEventHandler();
     
     
     [Signal] public delegate void GameStartedEventHandler();
@@ -42,12 +43,12 @@ public partial class GameManager : Node
     public override void _Ready(){
         Multiplayer.PeerConnected += id => OnPlayerJoined((int)id);
         Multiplayer.PeerDisconnected += id => OnPlayerLeft((int)id);
+        Multiplayer.ServerDisconnected += QuitServer; 
+        Multiplayer.ConnectionFailed += QuitServer;
+
         
         _tickDelta = 1 / _tickRate;
-        State = new GameState();
-        State.PlayerIDs = new List<int>();
-        State.Lives[1] = _startingLives;
-        State.PlayerIDs.Add(1);
+        ResetState();
 
     }
     
@@ -130,6 +131,18 @@ public partial class GameManager : Node
 
         ball.Reset();
     }
+
+    public void QuitServer() {
+        NetworkHandler.Instance.Quit();
+        ResetState();
+        EmitSignalSessionEnd();
+    }
+
+    private void ResetState() {
+        State = new GameState();
+        State.PlayerIDs = new List<int> { 1 };
+        State.Lives[1] = _startingLives;
+    }
     
     private void SyncState(){
         byte[] data = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(State);
@@ -141,9 +154,10 @@ public partial class GameManager : Node
     private void SendState(byte[] data){
         GameState state = System.Text.Json.JsonSerializer.Deserialize<GameState>(data);
         if (state == null) return;
-        State = state;
         
         bool changed = !State.PlayerIDs.SequenceEqual(state.PlayerIDs);
+        State = state;
+        
         if (changed) EmitSignalPlayerListChanged();
     }
  

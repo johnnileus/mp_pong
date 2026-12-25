@@ -65,7 +65,7 @@ public partial class NetworkHandler : Node
     public void Quit() {
         var current = Multiplayer.MultiplayerPeer;
         current.Close();
-        Multiplayer.MultiplayerPeer = null;
+        Multiplayer.MultiplayerPeer = new OfflineMultiplayerPeer();
         Logger.Info("Quit server");
     }
 }
