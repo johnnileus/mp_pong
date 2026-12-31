@@ -19,7 +19,10 @@ public partial class UINetworkMenu : UIBase{
 		_joinButton.ButtonUp += OnJoinButton;
 		_startButton.ButtonUp += OnStartButton;
 		_backButton.ButtonUp += OnBackButton;
-		NetworkHandler.Instance.OnPeersChange += UpdatePlayerList;
+		GameManager.Instance.PlayerListChanged += UpdatePlayerList;
+		GameManager.Instance.ConnectedToServer += LoadLobbyUI;
+		
+		
 		UpdatePlayerList();
 	}
 
@@ -29,12 +32,16 @@ public partial class UINetworkMenu : UIBase{
 	}
 
 	public void OnHostButton(){
-		NetworkHandler.Instance.Host();
-		UIManager.Instance.AddUI(_lobbyMenu);
+		if (NetworkHandler.Instance.Host()) {
+			LoadLobbyUI();
+		}
 	}
 
 	public void OnJoinButton(){
 		NetworkHandler.Instance.Join("127.0.0.1");
+	}
+
+	private void LoadLobbyUI(){
 		UIManager.Instance.AddUI(_lobbyMenu);
 	}
 
@@ -44,10 +51,6 @@ public partial class UINetworkMenu : UIBase{
 
 	public void OnBackButton(){
 		UIManager.Instance.PopUI();
-	}
-
-	public void PrintScoreList(){
-		
 	}
 	
 	public void UpdatePlayerList(){
@@ -66,14 +69,14 @@ public partial class UINetworkMenu : UIBase{
 	}
 
 	public override void _ExitTree(){
-		NetworkHandler.Instance.OnPeersChange -= UpdatePlayerList;
+		GameManager.Instance.PlayerListChanged -= UpdatePlayerList;
 	}
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	private void StartGame(){
 		UIManager.Instance.ClearUI();
 		SceneManager.Instance.ChangeScene(_gameScene);
-		if (NetworkHandler.Instance.IsHosting) {
+		if (GameManager.Instance.IsHosting) {
 			GameManager.Instance.StartGame();
 		}
 	}

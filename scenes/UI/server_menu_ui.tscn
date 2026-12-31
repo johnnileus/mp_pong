@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3wotwe5l3d8o"]
 
-[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scripts/UINetworkMenu.cs" id="1_ffnpq"]
+[ext_resource type="Script" uid="uid://87qx4et16k7t" path="res://scripts/managers/UI/UIScreens/UINetworkMenu.cs" id="1_ffnpq"]
 [ext_resource type="PackedScene" uid="uid://cfyugwepbk47i" path="res://scenes/game.tscn" id="2_nne82"]
 [ext_resource type="PackedScene" uid="uid://cibcbl3gvyv7y" path="res://scenes/UI/lobby/lobby_menu_ui.tscn" id="3_nne82"]
 

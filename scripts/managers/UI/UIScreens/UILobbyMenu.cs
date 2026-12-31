@@ -64,7 +64,7 @@ public partial class UILobbyMenu : UIBase {
     private void StartGame() {
         UIManager.Instance.ClearUI();
         SceneManager.Instance.ChangeScene(_gameScene);
-        if (NetworkHandler.Instance.IsHosting) {
+        if (GameManager.Instance.IsHosting) {
             GameManager.Instance.StartGame();
         }
     }

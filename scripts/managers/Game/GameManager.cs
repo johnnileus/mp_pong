@@ -29,6 +29,21 @@ public partial class GameManager : Node
     
     private List<PaddleZone> _paddles = new List<PaddleZone>();
     
+    public bool IsHosting => // is connected, is the server, and is not offline
+        Multiplayer.MultiplayerPeer is not OfflineMultiplayerPeer // offline peer is default
+        && Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected
+        && Multiplayer.IsServer();
+    
+    //ConnectedToServer - Emitted when this MultiplayerAPI's multiplayer_peer successfully connected to a server. Only emitted on clients.
+    //ConnectionFailed - Emitted when this MultiplayerAPI's multiplayer_peer successfully connected to a server. Only emitted on clients.
+    //PeerConnected(id) - Emitted when connected with any new peer. Emitted on clients and server, client receives a 1 when connecting to server.
+    //PeerDisconnected(id) - Disconnected from any peer.
+    //ServerDisconnected - Disconnected from server - only clients
+    [Signal] public delegate void ConnectedToServerEventHandler();
+    [Signal] public delegate void ConnectionFailedEventHandler();
+    [Signal] public delegate void PeerConnectedEventHandler(int id);
+    [Signal] public delegate void PeerDisconnectedEventHandler(int id);
+    [Signal] public delegate void ServerDisconnectedEventHandler();
     
     [Signal] public delegate void PlayerListChangedEventHandler();
     [Signal] public delegate void OnStateSyncedEventHandler();
@@ -41,6 +56,14 @@ public partial class GameManager : Node
 
     
     public override void _Ready(){
+
+        //signals
+        Multiplayer.ConnectedToServer += EmitSignalConnectedToServer;
+        Multiplayer.ConnectionFailed += EmitSignalConnectionFailed;
+        Multiplayer.PeerConnected += id => EmitSignalPeerConnected((int) id);
+        Multiplayer.PeerDisconnected += id => EmitSignalPeerDisconnected((int) id);
+        
+        //functions
         Multiplayer.PeerConnected += id => OnPlayerJoined((int)id);
         Multiplayer.PeerDisconnected += id => OnPlayerLeft((int)id);
         Multiplayer.ServerDisconnected += QuitServer; 
@@ -51,9 +74,29 @@ public partial class GameManager : Node
         ResetState();
 
     }
+
+    private void OnConnectedToServer(){
+        EmitSignalConnectedToServer();
+    }
+
+    private void OnConnectionFailed(){
+        EmitSignalConnectionFailed();
+    }
+
+    private void OnPeerConnected(int id){
+        EmitSignalPeerConnected(id);
+    }
+
+    private void OnPeerDisconnected(int id){
+        EmitSignalPeerDisconnected(id);
+    }
+
+    private void OnServerDisconnected(){
+        EmitSignalServerDisconnected();
+    }
     
     public void StartGame() {
-        if (!NetworkHandler.Instance.IsHosting) { Logger.Info("Not hosting server"); return; }
+        if (!IsHosting) { Logger.Info("Not hosting server"); return; }
 
         int[] peers = Multiplayer.GetPeers();
         if (peers.Length == 0) { Logger.Info("No players connected"); return; }
@@ -75,7 +118,7 @@ public partial class GameManager : Node
         
         if (State == null) return;
         
-        if (NetworkHandler.Instance.IsHosting) {
+        if (IsHosting) {
             _accumTime += delta;
             //change to run accumulated ticks
             if (_accumTime >= _tickDelta) {
@@ -104,7 +147,7 @@ public partial class GameManager : Node
     public void OnPlayerJoined(int id){
         GD.Print($"GameManager, player joined with {id}");
         
-        if (!NetworkHandler.Instance.IsHosting) return;
+        if (!IsHosting) return;
         State.PlayerIDs.Add(id);
         State.Lives[id] = 3;
         SyncState();
@@ -115,7 +158,7 @@ public partial class GameManager : Node
         
         
         GD.Print($"GameManager, player left with {id}");
-        if (!NetworkHandler.Instance.IsHosting) return;
+        if (!IsHosting) return;
         State.PlayerIDs.Remove(id);
         SyncState();
         EmitSignalPlayerListChanged();

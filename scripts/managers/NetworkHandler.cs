@@ -14,52 +14,86 @@ public partial class NetworkHandler : Node
 
     [Signal] public delegate void OnPeersChangeEventHandler();
 
-    public bool IsHosting => // is connected, is the server, and is not offline
-        Multiplayer.MultiplayerPeer is not OfflineMultiplayerPeer // offline peer is default
-        && Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected
-        && Multiplayer.IsServer();
+
+
     
     
+
     public override void _Ready() {
-        Multiplayer.PeerConnected += id => EmitSignal(SignalName.OnPeersChange);
-        Multiplayer.PeerDisconnected += id => EmitSignal(SignalName.OnPeersChange);
-        Multiplayer.ConnectedToServer += () => EmitSignal(SignalName.OnPeersChange);
         Multiplayer.ConnectionFailed += () => Logger.Error("Connection failed");
     }
 
     private void OnConnectedToServer(){  // when this client connects to server
     }
 
-    public void Host(){
+    public bool Host(){
         var current = Multiplayer.MultiplayerPeer;
+
+        if (current != null && current is not OfflineMultiplayerPeer) {
+            var status = current.GetConnectionStatus();
+            if (status == MultiplayerPeer.ConnectionStatus.Connected) {
+                Logger.Warn("Already connected");
+                return false;
+            }
+            if (status == MultiplayerPeer.ConnectionStatus.Connecting) {
+                Logger.Warn("Currently connecting");
+                return false;
+            }
+        }
         
         var peer = new ENetMultiplayerPeer();
-        peer.CreateServer(Port, maxClients: _maxClients);
-        Multiplayer.MultiplayerPeer = peer;
-        Logger.Info("Host server started");
+        var res = peer.CreateServer(Port, maxClients: _maxClients);
+        if (res == Error.Ok) {
+            Multiplayer.MultiplayerPeer = peer;
+            Logger.Info("Host server started");
+            return true;
+        } 
+        
+        if (res == Error.AlreadyInUse) {
+            Logger.Warn("Could not host: ENetMultiplayerPeer instance already has an open connection");
+            return false;
+        } if (res == Error.CantCreate) {
+            Logger.Warn("Could not host: Server could not be created");
+            return false;
+        }
+        Logger.Warn("Could not host: Server couldn't be created for mystical reasons");
+        return false;
     }
 
-    public void Join(string address) {
+    public bool Join(string address) {
         var current = Multiplayer.MultiplayerPeer;
         
         if (current != null && current is not OfflineMultiplayerPeer) {
             var status = current.GetConnectionStatus();
             if (status == MultiplayerPeer.ConnectionStatus.Connected) {
                 Logger.Info("Already connected");
-                return;
+                return false;
             }
             if (status == MultiplayerPeer.ConnectionStatus.Connecting) {
                 Logger.Info("Connection already in progress");
-                return;
+                return false;
             }
             current.Close();
         }
-
         
         var peer = new ENetMultiplayerPeer();
-        peer.CreateClient(address, Port);
-        Multiplayer.MultiplayerPeer = peer;
-        Logger.Info("Joined server " + address + " with ID: " + peer.GetUniqueId());
+        var res = peer.CreateClient(address, Port);
+        if (res == Error.Ok) {
+            Multiplayer.MultiplayerPeer = peer;
+            Logger.Info($"Connecting to server {address} with ID {peer.GetUniqueId()}");
+            return true;
+        } 
+        
+        if (res == Error.AlreadyInUse) {
+            Logger.Warn("Could not join: ENetMultiplayerPeer instance already has an open connection");
+            return false;
+        }
+        if (res == Error.CantCreate) {
+            Logger.Warn("Could not create client");
+            return false;
+        }
+        Logger.Warn("Could not join server for mystical reasons");
+        return false;
     }
 
     public void Quit() {
