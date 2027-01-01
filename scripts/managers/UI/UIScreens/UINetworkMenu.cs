@@ -19,11 +19,12 @@ public partial class UINetworkMenu : UIBase{
 		_joinButton.ButtonUp += OnJoinButton;
 		_startButton.ButtonUp += OnStartButton;
 		_backButton.ButtonUp += OnBackButton;
-		GameManager.Instance.PlayerListChanged += UpdatePlayerList;
+		// GameManager.Instance.PeerConnected += id => UpdatePlayerList;
+		// GameManager.Instance.PeerDisconnected += UpdatePlayerList;
 		GameManager.Instance.ConnectedToServer += LoadLobbyUI;
 		
 		
-		UpdatePlayerList();
+		// UpdatePlayerList();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -53,24 +54,24 @@ public partial class UINetworkMenu : UIBase{
 		UIManager.Instance.PopUI();
 	}
 	
-	public void UpdatePlayerList(){
-		foreach (var child in _players.GetChildren()) {
-			_players.RemoveChild(child);
-			child.QueueFree();
-		}
-
-		int[] peers = NetworkHandler.Instance.Multiplayer.GetPeers();
-
-		foreach (var peer in peers) {
-			Label lbl =  new Label();
-			lbl.Text = peer.ToString();
-			_players.AddChild(lbl);
-		}
-	}
-
-	public override void _ExitTree(){
-		GameManager.Instance.PlayerListChanged -= UpdatePlayerList;
-	}
+	// public void UpdatePlayerList(){
+	// 	foreach (var child in _players.GetChildren()) {
+	// 		_players.RemoveChild(child);
+	// 		child.QueueFree();
+	// 	}
+	//
+	// 	int[] peers = NetworkHandler.Instance.Multiplayer.GetPeers();
+	//
+	// 	foreach (var peer in peers) {
+	// 		Label lbl =  new Label();
+	// 		lbl.Text = peer.ToString();
+	// 		_players.AddChild(lbl);
+	// 	}
+	// }
+	//
+	// public override void _ExitTree(){
+	// 	GameManager.Instance.PlayerListChanged -= UpdatePlayerList;
+	// }
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	private void StartGame(){

@@ -24,12 +24,12 @@ public partial class UILobbyMenu : UIBase {
             node.QueueFree();
         }
 
-        _startButton.ButtonUp += StartGame;
+        _startButton.ButtonUp += OnStartButton;
         _quitButton.ButtonUp += QuitLobby;
+        _readyButton.ButtonUp += OnReadyButton;
         ReloadPlayerList();
     }
 
-    [Rpc(TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void ReloadPlayerList() {
         GameState state = GameManager.Instance.State;
 
@@ -51,6 +51,7 @@ public partial class UILobbyMenu : UIBase {
         int j = 0;
         foreach (var peer in state.PlayerIDs) {
             _playerLabels[j].SetName(peer.ToString());
+            _playerLabels[j].SetReady(state.Ready.TryGetValue(peer, out bool ready) && ready);
             j++;
         }
     }
@@ -59,6 +60,17 @@ public partial class UILobbyMenu : UIBase {
         GameManager.Instance.QuitServer();
     }
 
+    public void OnStartButton(){
+        if (GameManager.Instance.IsHosting) {
+            Rpc(MethodName.StartGame);
+        
+        }
+    }
+
+    private void OnReadyButton(){
+        GameManager.Instance.SetReady(true);
+    }
+    
     //move this to gamemanager
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void StartGame() {
@@ -69,15 +81,15 @@ public partial class UILobbyMenu : UIBase {
         }
     }
 
-    public override void _ExitTree() {
+    public override void _ExitTree(){
         GameManager.Instance.PlayerListChanged -= ReloadPlayerList;
-        GameManager.Instance.SessionEnd -= OnSessionEnd; // add this
+        GameManager.Instance.SessionEnd -= OnSessionEnd;
     }
-    
+
     private void OnSessionEnd() {
-        GD.Print("aa");
         
         UIManager.Instance.PopUI();
         QueueFree();
     }
+    
 }

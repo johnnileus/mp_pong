@@ -35,14 +35,14 @@ public partial class GameManager : Node
         && Multiplayer.IsServer();
     
     //ConnectedToServer - Emitted when this MultiplayerAPI's multiplayer_peer successfully connected to a server. Only emitted on clients.
-    //ConnectionFailed - Emitted when this MultiplayerAPI's multiplayer_peer successfully connected to a server. Only emitted on clients.
-    //PeerConnected(id) - Emitted when connected with any new peer. Emitted on clients and server, client receives a 1 when connecting to server.
-    //PeerDisconnected(id) - Disconnected from any peer.
-    //ServerDisconnected - Disconnected from server - only clients
     [Signal] public delegate void ConnectedToServerEventHandler();
+    //ConnectionFailed - Emitted when this MultiplayerAPI's multiplayer_peer successfully connected to a server. Only emitted on clients.
     [Signal] public delegate void ConnectionFailedEventHandler();
+    //PeerConnected(id) - Emitted when connected with any new peer. Emitted on clients and server, client receives a 1 when connecting to server.
     [Signal] public delegate void PeerConnectedEventHandler(int id);
+    //PeerDisconnected(id) - Disconnected from any peer.
     [Signal] public delegate void PeerDisconnectedEventHandler(int id);
+    //ServerDisconnected - Disconnected from server - only clients
     [Signal] public delegate void ServerDisconnectedEventHandler();
     
     [Signal] public delegate void PlayerListChangedEventHandler();
@@ -58,16 +58,11 @@ public partial class GameManager : Node
     public override void _Ready(){
 
         //signals
-        Multiplayer.ConnectedToServer += EmitSignalConnectedToServer;
-        Multiplayer.ConnectionFailed += EmitSignalConnectionFailed;
-        Multiplayer.PeerConnected += id => EmitSignalPeerConnected((int) id);
-        Multiplayer.PeerDisconnected += id => EmitSignalPeerDisconnected((int) id);
-        
-        //functions
-        Multiplayer.PeerConnected += id => OnPlayerJoined((int)id);
-        Multiplayer.PeerDisconnected += id => OnPlayerLeft((int)id);
-        Multiplayer.ServerDisconnected += QuitServer; 
-        Multiplayer.ConnectionFailed += QuitServer;
+        Multiplayer.ConnectedToServer += OnConnectedToServer;
+        Multiplayer.ConnectionFailed += OnConnectionFailed;
+        Multiplayer.PeerConnected += id => OnPeerConnected((int) id);
+        Multiplayer.PeerDisconnected += id => OnPeerDisconnected((int) id);
+        Multiplayer.ServerDisconnected += OnServerDisconnected;
 
         
         _tickDelta = 1 / _tickRate;
@@ -81,18 +76,32 @@ public partial class GameManager : Node
 
     private void OnConnectionFailed(){
         EmitSignalConnectionFailed();
+        QuitServer();
     }
 
     private void OnPeerConnected(int id){
+        GD.Print($"GameManager, player joined with {id}");
+        
+        if (!IsHosting) return;
+        State.PlayerIDs.Add(id);
+        State.Lives[id] = 3;
+        SyncState();
         EmitSignalPeerConnected(id);
+        EmitSignalPlayerListChanged();
     }
 
     private void OnPeerDisconnected(int id){
+        GD.Print($"GameManager, player left with {id}");
+        if (!IsHosting) return;
+        State.PlayerIDs.Remove(id);
+        SyncState();
         EmitSignalPeerDisconnected(id);
+        EmitSignalPlayerListChanged();
     }
 
     private void OnServerDisconnected(){
         EmitSignalServerDisconnected();
+        QuitServer();
     }
     
     public void StartGame() {
@@ -144,25 +153,6 @@ public partial class GameManager : Node
         SyncState();
     }
 
-    public void OnPlayerJoined(int id){
-        GD.Print($"GameManager, player joined with {id}");
-        
-        if (!IsHosting) return;
-        State.PlayerIDs.Add(id);
-        State.Lives[id] = 3;
-        SyncState();
-        EmitSignalPlayerListChanged();
-    }
-
-    public void OnPlayerLeft(int id){
-        
-        
-        GD.Print($"GameManager, player left with {id}");
-        if (!IsHosting) return;
-        State.PlayerIDs.Remove(id);
-        SyncState();
-        EmitSignalPlayerListChanged();
-    }
     
     public void OnGoalConceded(int id, Ball ball){
         State.Lives[id] -= 1;
@@ -185,6 +175,7 @@ public partial class GameManager : Node
         State = new GameState();
         State.PlayerIDs = new List<int> { 1 };
         State.Lives[1] = _startingLives;
+        State.Ready[1] = true;
     }
     
     private void SyncState(){
@@ -198,12 +189,34 @@ public partial class GameManager : Node
         GameState state = System.Text.Json.JsonSerializer.Deserialize<GameState>(data);
         if (state == null) return;
         
-        bool changed = !State.PlayerIDs.SequenceEqual(state.PlayerIDs);
+        
+        bool lobbyChanged =
+            !State.PlayerIDs.SequenceEqual(state.PlayerIDs) ||
+            State.Ready.Count != state.Ready.Count ||
+            State.Ready.Except(state.Ready).Any();
+        
         State = state;
         
-        if (changed) EmitSignalPlayerListChanged();
+        if (lobbyChanged) EmitSignalPlayerListChanged();
     }
- 
+
+
+    public void SetReady(bool ready){
+        RpcId(1, MethodName.RequestReady, ready);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RequestReady(bool ready){
+        if (!IsHosting) return;
+
+        int id = Multiplayer.GetRemoteSenderId();
+        if (!State.PlayerIDs.Contains(id)) return;
+
+        State.Ready[id] = ready;
+        SyncState();
+        EmitSignalPlayerListChanged();
+    }
+    
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void SpawnObjects(int[] ids){
         int plrCount = ids.Length;
@@ -224,9 +237,7 @@ public partial class GameManager : Node
             paddle.LookAt(Vector3.Zero);
             paddle.PlayerID = ids[i];
             paddle.Active = true;
-            GD.Print($"ASD {ids[i]} {Multiplayer.MultiplayerPeer.GetUniqueId() }");
             if (ids[i] == Multiplayer.MultiplayerPeer.GetUniqueId()) {
-                GD.Print("aa");
                 var camera = new Camera3D();
                 paddle.AddChild(camera);
                 camera.Transform = paddle.CameraTransform;
